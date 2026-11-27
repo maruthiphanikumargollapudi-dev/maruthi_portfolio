@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Portfolio of Maruthi Phani Kumar Gollapudi, Student Developer and Full Stack Web Development enthusiast.">
+  <title>Maruthi Phani Kumar Gollapudi | Student Developer</title>
+  <style>
+    :root {
+      --bg: #090d18; --panel: #111827; --panel2: #151f31; --text: #eef3ff;
+      --muted: #a3afc5; --accent: #7c9cff; --accent2: #5eead4;
+      --border: rgba(157,178,218,.16); --shadow: 0 18px 50px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(circle at 85% 5%, rgba(78,112,220,.16), transparent 28rem),
+        radial-gradient(circle at 0% 40%, rgba(35,190,177,.08), transparent 24rem), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); background: rgba(9,13,24,.82); border-bottom: 1px solid var(--border); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.1rem; }
+    .brand span { color: var(--accent2); }
+    .nav-links { display: flex; gap: 24px; align-items: center; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover, .nav-links a:focus { color: var(--text); }
+    .menu-btn { display: none; border: 1px solid var(--border); color: var(--text); background: var(--panel); border-radius: 10px; padding: 8px 12px; }
+    section { padding: 88px 0; }
+    .hero { min-height: 620px; display: grid; align-items: center; padding-top: 76px; }
+    .hero-inner { max-width: 850px; }
+    .eyebrow { color: var(--accent2); text-transform: uppercase; font-weight: 750; letter-spacing: .16em; font-size: .78rem; }
+    h1 { font-size: clamp(2.65rem, 7vw, 5.2rem); line-height: 1.05; letter-spacing: -.065em; margin: 18px 0; }
+    h1 .gradient { background: linear-gradient(100deg, #dce6ff, #86a6ff 48%, #69e6d2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { max-width: 680px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 12px; font-weight: 700; border: 1px solid var(--border); transition: .2s ease; }
+    .btn.primary { color: #07111b; background: linear-gradient(110deg, #8eabff, #69e6d2); border: 0; }
+    .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .quick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 38px; }
+    .pill { border: 1px solid var(--border); color: #c7d2e8; background: rgba(17,24,39,.72); padding: 7px 12px; border-radius: 999px; font-size: .84rem; }
+    .section-head { margin-bottom: 30px; }
+    .section-head h2 { margin: 7px 0 8px; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.045em; }
+    .section-head p { color: var(--muted); margin: 0; max-width: 700px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
+    .card { background: linear-gradient(145deg, rgba(21,31,49,.92), rgba(14,21,35,.94)); border: 1px solid var(--border); border-radius: 20px; padding: 25px; box-shadow: var(--shadow); }
+    .card p { color: var(--muted); }
+    .facts { display: grid; gap: 14px; }
+    .fact { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .fact:last-child { border: 0; padding: 0; }
+    .fact small { color: var(--muted); display: block; }
+    .fact strong { font-size: 1rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-align: center; font-weight: 700; transition: .2s; }
+    .skill:hover { border-color: rgba(124,156,255,.65); transform: translateY(-3px); }
+    .project-tools { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 22px; }
+    .filter { cursor: pointer; border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; color: var(--muted); background: var(--panel); font: inherit; }
+    .filter.active, .filter:hover { color: #07111b; background: var(--accent2); border-color: var(--accent2); }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .project { display: flex; flex-direction: column; min-height: 205px; }
+    .project .type { color: var(--accent2); font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .project h3 { margin: 9px 0 8px; font-size: 1.08rem; }
+    .project p { color: var(--muted); font-size: .9rem; margin: 0 0 18px; }
+    .project a { margin-top: auto; color: #a9bdff; font-weight: 700; font-size: .9rem; }
+    .project a:hover { color: var(--accent2); }
+    .edu { display: flex; align-items: flex-start; gap: 18px; }
+    .edu-icon { width: 46px; height: 46px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 14px; color: var(--accent2); background: rgba(94,234,212,.1); font-size: 1.3rem; }
+    .edu h3 { margin: 0 0 5px; }
+    .edu p { margin: 0; color: var(--muted); }
+    .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .contact-card p { color: var(--muted); margin-bottom: 0; }
+    footer { border-top: 1px solid var(--border); padding: 25px 0; color: var(--muted); font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 850px) {
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 30px, 1120px); }
+      section { padding: 68px 0; }
+      .hero { min-height: 570px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px 22px; flex-direction: column; align-items: flex-start; background: #0c1322; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .about-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      h1 { font-size: clamp(2.55rem, 13vw, 4rem); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } * { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">MP<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-inner reveal">
+        <div class="eyebrow">Hello, welcome to my portfolio</div>
+        <h1>I'm <span class="gradient">Maruthi Phani Kumar Gollapudi</span></h1>
+        <p>A third-year Computer Science student and Student Developer interested in full-stack web development, building web applications, and learning new technologies.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my projects ↗</a>
+          <a class="btn" href="mailto:maruthiphanikumargollapudi@gmail.com">Contact me</a>
+        </div>
+        <div class="quick">
+          <span class="pill">Student Developer</span><span class="pill">B.Tech CSE</span><span class="pill">Full Stack Development</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">A little about me</div><h2>About Me</h2><p>Motivated to learn, build, and grow through practical development experience.</p></div>
+        <div class="about-grid">
+          <article class="card reveal">
+            <h3>Who I am</h3>
+            <p>I am a third-year Computer Science student interested in full-stack web development, building web applications and learning new technologies. I enjoy exploring frontend and backend technologies and applying them through hands-on projects.</p>
+            <p>This portfolio brings together my development experiments and deployed applications.</p>
+          </article>
+          <aside class="card facts reveal">
+            <div class="fact"><small>Name</small><strong>Maruthi Phani Kumar Gollapudi</strong></div>
+            <div class="fact"><small>Role</small><strong>Student Developer</strong></div>
+            <div class="fact"><small>College</small><strong>Vasireddy Venkatadri Institute of Technology</strong></div>
+            <div class="fact"><small>Location</small><strong>Nambur</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">What I work with</div><h2>Technical Skills</h2><p>Technologies and tools used in my learning and development projects.</p></div>
+        <div class="skills-grid reveal">
+          <div class="skill">HTML</div><div class="skill">CSS</div><div class="skill">JavaScript</div><div class="skill">React.js</div>
+          <div class="skill">Node.js</div><div class="skill">Express.js</div><div class="skill">MongoDB</div><div class="skill">Git &amp; GitHub</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">Things I've built</div><h2>Projects &amp; Experiments</h2><p>Explore my frontend and backend development experiments. Each live demo opens in a new tab.</p></div>
+        <div class="project-tools reveal" role="group" aria-label="Filter projects">
+          <button class="filter active" data-filter="all">All projects (18)</button>
+          <button class="filter" data-filter="frontend">Frontend (11)</button>
+          <button class="filter" data-filter="backend">Backend (7)</button>
+        </div>
+        <div class="project-grid" id="projectGrid">
+          <article class="card project reveal" data-category="frontend"><span class="type">Frontend · React</span><h3>React Conditional Rendering</h3><p>React experiment focused on conditional UI rendering.</p><a href="https://fsdprograms.vercel.app/" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="frontend"><span class="type">Frontend · React</span><h3>React Form Events</h3><p>React form event handling experiment.</p><a href="https://react-form-events-app-two.vercel.app/" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="frontend"><span class="type">Frontend · React</span><h3>React Frontend CRUD</h3><p>Frontend create, read, update, and delete operations.</p><a href="https://react-frontend-crud-app-six.vercel.app/" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="frontend"><span class="type">Frontend · React</span><h3>React HTML Render</h3><p>Experiment demonstrating HTML rendering in React.</p><a href="https://react-html-render-app-seven.vercel.app/" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="frontend"><span class="type">Frontend · React</span><h3>React JSX Render</h3><p>Experiment demonstrating JSX rendering.</p><a href="https://react-jsx-render-app-zeta.vercel.app/" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="frontend"><span class="type">Frontend · React</span><h3>React Nested Components</h3><p>React application exploring nested components.</p><a href="https://react-nested-components-app-sigma.vercel.app/" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="frontend"><span class="type">Frontend · React</span><h3>React Props and State</h3><p>Experiment with component props and state.</p><a href="https://react-props-state-app-steel.vercel.app/" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="frontend"><span class="type">Frontend · React</span><h3>React Rendering Lists</h3><p>Rendering lists of data in React.</p><a href="https://react-rendering-lists-app-chi.vercel.app/" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="frontend"><span class="type">Frontend · React</span><h3>React State Events</h3><p>React state updates and event handling experiment.</p><a href="https://react-state-events-app-three.vercel.app/" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="frontend"><span class="type">Frontend · React</span><h3>React Router</h3><p>Client-side routing experiment using React.</p><a href="https://react-router-app-beige.vercel.app/" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="frontend"><span class="type">Frontend · MERN</span><h3>MERN CRUD Frontend</h3><p>Frontend application for a MERN CRUD project.</p><a href="https://mern-crud-frontend-gold.vercel.app/" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+
+          <article class="card project reveal" data-category="backend"><span class="type">Backend · Node.js</span><h3>Products File Persistence</h3><p>Backend experiment using file-based data persistence.</p><a href="https://products-file-persistence-app-mkua.onrender.com" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="backend"><span class="type">Backend · MongoDB</span><h3>MongoDB Express</h3><p>Backend application combining MongoDB and Express.</p><a href="https://mongodb-express-app-xky0.onrender.com" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="backend"><span class="type">Backend · Mongoose</span><h3>MongoDB Mongoose Movies</h3><p>Movies application using MongoDB and Mongoose.</p><a href="https://mongodb-mongoose-movies-app-zzof.onrender.com" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="backend"><span class="type">Backend · MVC</span><h3>MVC Auth</h3><p>Authentication experiment structured with MVC.</p><a href="https://mvc-auth-app-zegs.onrender.com" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="backend"><span class="type">Backend · Express</span><h3>MVC Express</h3><p>Express application following the MVC pattern.</p><a href="https://mvc-express-app-fc7f.onrender.com" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="backend"><span class="type">Backend · EJS</span><h3>Template Engine EJS</h3><p>Backend experiment using the EJS template engine.</p><a href="https://template-engine-ejs-app-9nip.onrender.com" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+          <article class="card project reveal" data-category="backend"><span class="type">Backend · MERN</span><h3>MERN CRUD Backend</h3><p>Backend service for a MERN CRUD application.</p><a href="https://mern-crud-backend-joqx.onrender.com" target="_blank" rel="noopener noreferrer">View live project ↗</a></article>
+        </div>
+        <div class="card reveal" style="margin-top:20px">
+          <strong>Project source repository</strong>
+          <p style="margin:5px 0 12px">The uploaded project list references the <strong>fsdprograms</strong> repository.</p>
+          <a class="btn" href="https://github.com/ravitejaboddu2007/fsdprograms" target="_blank" rel="noopener noreferrer">Open fsdprograms repository ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">My academic journey</div><h2>Education</h2></div>
+        <div class="card edu reveal">
+          <div class="edu-icon">⌂</div>
+          <div><h3>Bachelor of Technology – Computer Science and Engineering</h3><p>Vasireddy Venkatadri Institute of Technology</p><p>Currently studying · 3rd Year</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">Let's connect</div><h2>Contact Me</h2><p>Have an opportunity, collaboration, or project idea? Feel free to reach out.</p></div>
+        <div class="card contact-card reveal">
+          <div><h3 style="margin:0">Maruthi Phani Kumar Gollapudi</h3><p>maruthiphanikumargollapudi@gmail.com</p></div>
+          <div class="actions" style="margin:0">
+            <a class="btn primary" href="mailto:maruthiphanikumargollapudi@gmail.com">Send an email ↗</a>
+            <a class="btn" href="https://github.com/maruthiphanikumargollapudi-dev" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> Maruthi Phani Kumar Gollapudi</span><span>Designed &amp; built with HTML, CSS and JavaScript.</span></div></footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.dataset.filter;
+      document.querySelectorAll('.project').forEach(card => {
+        card.style.display = filter === 'all' || card.dataset.category === filter ? 'flex' : 'none';
+      });
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    }), { threshold: .08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
